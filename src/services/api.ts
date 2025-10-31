@@ -1,7 +1,16 @@
 import axios from 'axios';
-import type { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '@/types/auth';
+import type {
+  LoginRequest,
+  LoginResponse,
+  RegisterRequest,
+  RegisterResponse
+} from '@/types/auth';
 
-const API_BASE_URL = 'http://quizarena.runasp.net/api';
+// ✅ Dynamically set base URL depending on environment
+const API_BASE_URL =
+  import.meta.env.MODE === 'development'
+    ? 'http://quizarena.runasp.net/api' // local development
+    : '/api'; // production — goes through Vercel proxy
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
