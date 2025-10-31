@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "http://quizarena.runasp.net/api/$1" }
+  ]
+}
